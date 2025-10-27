@@ -41,9 +41,9 @@
 
     <div class="control-group" *ngIf="currentMode === 'name'">
       <label for="fontSelector">Font:</label>
-      <select 
+      <select
         id="fontSelector"
-        [(ngModel)]="selectedFont" 
+        [(ngModel)]="selectedFont"
         (change)="onFontChange()"
         class="font-selector">
         <option *ngFor="let font of fonts" [value]="font.value">
@@ -66,42 +66,57 @@
   </div>
 
   <div class="canvas-area">
-    <div class="canvas-wrapper" *ngIf="currentMode === 'draw'">
+    <div class="canvas-wrapper" [hidden]="currentMode !== 'draw'">
       <canvas #canvas class="signature-canvas"></canvas>
       <div class="canvas-hint">Sign here with your mouse or touch</div>
     </div>
 
-    <div class="canvas-wrapper" *ngIf="currentMode === 'name'">
+    <div class="canvas-wrapper" [hidden]="currentMode !== 'name'">
       <div class="name-input-container">
-        <input 
-          type="text" 
-          [(ngModel)]="userName" 
+        <input
+          type="text"
+          [(ngModel)]="userName"
           (ngModelChange)="onNameChange()"
           placeholder="Enter your name"
           class="name-input"
           maxlength="50">
       </div>
-      <canvas #nameCanvas class="signature-canvas"></canvas>
-      <div class="canvas-hint" *ngIf="!userName">Enter your name above to see the signature</div>
+      <div class="font-previews" *ngIf="userName">
+        <div
+          *ngFor="let font of fonts"
+          class="font-preview"
+          [class.selected]="selectedFont === font.value"
+          (click)="selectFont(font.value)">
+          <span [style.font-family]="font.value + ', cursive'">{{ userName }}</span>
+        </div>
+      </div>
+      <canvas #nameCanvas class="signature-canvas" [hidden]="!userName"></canvas>
+      <div class="canvas-hint" [hidden]="!userName">Draw over your text signature</div>
     </div>
 
-    <div class="canvas-wrapper" *ngIf="currentMode === 'upload'">
-      <div class="upload-container" *ngIf="!uploadedImage">
-        <input 
-          type="file" 
+    <div class="canvas-wrapper" [hidden]="currentMode !== 'upload'">
+      <div class="upload-container">
+        <input
+          type="file"
           #fileInput
           (change)="onFileSelected($event)"
           accept="image/*"
           class="file-input"
           id="fileInput">
-        <label for="fileInput" class="file-label">
-          <span class="upload-icon">📁</span>
-          <span>Click to upload an image</span>
-          <span class="upload-hint">Supports JPG, PNG, GIF</span>
-        </label>
+        <div *ngIf="!uploadedImage" class="upload-prompt">
+          <label for="fileInput" class="file-label">
+            <span class="upload-icon">📁</span>
+            <span>Click to upload an image</span>
+            <span class="upload-hint">Supports JPG, PNG, GIF</span>
+          </label>
+        </div>
+        <div *ngIf="uploadedImage" class="image-preview">
+          <img [src]="uploadedImage.src" class="uploaded-image" alt="Uploaded signature">
+          <button class="remove-image-btn" (click)="clearUpload()" title="Remove image">✕</button>
+        </div>
+        <canvas #uploadCanvas class="signature-canvas" [hidden]="!uploadedImage"></canvas>
+        <div class="canvas-hint" [hidden]="!uploadedImage">Draw over your uploaded image</div>
       </div>
-      <canvas #uploadCanvas class="signature-canvas" [class.hidden]="!uploadedImage"></canvas>
-      <div class="canvas-hint" *ngIf="!uploadedImage">Upload an image to use as your signature</div>
     </div>
   </div>
 
