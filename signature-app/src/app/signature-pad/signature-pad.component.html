@@ -1,0 +1,123 @@
+<div class="signature-container">
+  <div class="header">
+    <h1>Signature Pad</h1>
+    <p>Create your signature with ease</p>
+  </div>
+
+  <div class="mode-selector">
+    <button 
+      class="mode-btn" 
+      [class.active]="currentMode === 'draw'"
+      (click)="setMode('draw')">
+      <span class="icon">✏️</span>
+      <span>Draw</span>
+    </button>
+    <button 
+      class="mode-btn" 
+      [class.active]="currentMode === 'name'"
+      (click)="setMode('name')">
+      <span class="icon">✍️</span>
+      <span>Name</span>
+    </button>
+    <button 
+      class="mode-btn" 
+      [class.active]="currentMode === 'upload'"
+      (click)="setMode('upload')">
+      <span class="icon">📤</span>
+      <span>Upload</span>
+    </button>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label for="colorPicker">Pen Color:</label>
+      <input 
+        type="color" 
+        id="colorPicker"
+        [(ngModel)]="penColor" 
+        (change)="changePenColor(penColor)"
+        class="color-picker">
+    </div>
+
+    <div class="control-group" *ngIf="currentMode === 'name'">
+      <label for="fontSelector">Font:</label>
+      <select 
+        id="fontSelector"
+        [(ngModel)]="selectedFont" 
+        (change)="onFontChange()"
+        class="font-selector">
+        <option *ngFor="let font of fonts" [value]="font.value">
+          {{ font.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-secondary" (click)="clear()">
+        🗑️ Clear
+      </button>
+      <button 
+        class="btn btn-secondary" 
+        (click)="undo()"
+        *ngIf="currentMode === 'draw'">
+        ↶ Undo
+      </button>
+    </div>
+  </div>
+
+  <div class="canvas-area">
+    <div class="canvas-wrapper" *ngIf="currentMode === 'draw'">
+      <canvas #canvas class="signature-canvas"></canvas>
+      <div class="canvas-hint">Sign here with your mouse or touch</div>
+    </div>
+
+    <div class="canvas-wrapper" *ngIf="currentMode === 'name'">
+      <div class="name-input-container">
+        <input 
+          type="text" 
+          [(ngModel)]="userName" 
+          (ngModelChange)="onNameChange()"
+          placeholder="Enter your name"
+          class="name-input"
+          maxlength="50">
+      </div>
+      <canvas #nameCanvas class="signature-canvas"></canvas>
+      <div class="canvas-hint" *ngIf="!userName">Enter your name above to see the signature</div>
+    </div>
+
+    <div class="canvas-wrapper" *ngIf="currentMode === 'upload'">
+      <div class="upload-container" *ngIf="!uploadedImage">
+        <input 
+          type="file" 
+          #fileInput
+          (change)="onFileSelected($event)"
+          accept="image/*"
+          class="file-input"
+          id="fileInput">
+        <label for="fileInput" class="file-label">
+          <span class="upload-icon">📁</span>
+          <span>Click to upload an image</span>
+          <span class="upload-hint">Supports JPG, PNG, GIF</span>
+        </label>
+      </div>
+      <canvas #uploadCanvas class="signature-canvas" [class.hidden]="!uploadedImage"></canvas>
+      <div class="canvas-hint" *ngIf="!uploadedImage">Upload an image to use as your signature</div>
+    </div>
+  </div>
+
+  <div class="export-section">
+    <h3>Export Signature</h3>
+    <div class="export-buttons">
+      <button class="btn btn-primary" (click)="downloadPNG()">
+        💾 Download PNG
+      </button>
+      <button class="btn btn-primary" (click)="downloadSVG()">
+        💾 Download SVG
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Your signature is created locally and never uploaded to any server</p>
+  </div>
+</div>

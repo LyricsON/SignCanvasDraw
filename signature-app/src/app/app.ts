@@ -1,11 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { SignaturePadComponent } from './signature-pad/signature-pad.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [SignaturePadComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('signature-app');
+  title = 'Signature App';
 }
