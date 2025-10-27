@@ -57,6 +57,11 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": ["all"],
+            "host": "0.0.0.0",
+            "port": 5000
+          },
           "configurations": {
             "production": {
               "buildTarget": "signature-app:build:production"
