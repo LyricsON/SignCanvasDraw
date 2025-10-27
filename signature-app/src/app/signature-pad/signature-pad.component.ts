@@ -285,7 +285,8 @@ export class SignaturePadComponent implements AfterViewInit, OnDestroy {
             return `${command} ${point.x} ${point.y}`;
           }).join(' ');
           
-          svgContent += `<path d="${pathData}" stroke="${stroke.penColor}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+          const strokeColor = (stroke as any).color || this.penColor;
+          svgContent += `<path d="${pathData}" stroke="${strokeColor}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
       });
       
